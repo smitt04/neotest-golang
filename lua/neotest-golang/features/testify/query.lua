@@ -40,7 +40,7 @@ M.subtest_query = string.format(
     function: (selector_expression
       operand: (identifier) @test.operand (#match? @test.operand "%s")
       field: (field_identifier) @test.method (#match? @test.method "^Run$")
-    ) 
+    )
     arguments: (argument_list
       . (interpreted_string_literal) @test.name
     )
@@ -48,6 +48,70 @@ M.subtest_query = string.format(
 ]],
   options.get().testify_operand
 )
+
+M.subtest_table_test_list_query = [[
+  ; query for list table tests
+  (method_declaration
+    receiver: (parameter_list
+      (parameter_declaration
+	      name: (identifier) @namespace.var
+        type: (pointer_type
+          (type_identifier) @namespace.name
+        )
+      )
+    )
+    name: (field_identifier) @test_function (#match? @test_function "^(Test|Example)") (#not-match? @test_function "^TestMain$")
+    body: (block
+      (short_var_declaration
+        left: (expression_list
+          (identifier) @test.cases
+        )
+        right: (expression_list
+          (composite_literal
+            (literal_value
+              (literal_element
+                (literal_value
+                  (keyed_element
+                    (literal_element
+                      (identifier) @test.field.name
+                    )
+                    (literal_element
+                      (interpreted_string_literal) @test.name
+                    )
+                  )
+                )
+              ) @test.definitio
+            )
+          )
+        )
+		  )
+      (for_statement
+        (range_clause
+          left: (expression_list
+            (identifier) @test.case
+          )
+          right: (identifier) @test.cases1 (#eq? @test.cases @test.cases1)
+        )
+        body: (block
+          (expression_statement
+            (call_expression
+              function: (selector_expression
+                operand: (identifier) @test.operand (#eq? @test.operand @namespace.var)
+                field: (field_identifier) @test.method (#match? @test.method "^Run$")
+              )
+              arguments: (argument_list
+                (selector_expression
+                  operand: (identifier) @test.case1 (#eq? @test.case @test.case1)
+                  field: (field_identifier) @test.field.name1 (#eq? @test.field.name @test.field.name1)
+                )
+              )
+            )
+          )
+        )
+      )
+     )
+  ) @namespace.definition
+]]
 
 --- Run a TreeSitter query on a file and return the matches.
 --- @param filepath string The path to the file to query

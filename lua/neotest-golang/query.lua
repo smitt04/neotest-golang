@@ -18,7 +18,7 @@ M.test_function = [[
   ; query for subtest, like t.Run()
   (call_expression
     function: (selector_expression
-      operand: (identifier) @test.operand (#match? @test.operand "^[t]$")
+      operand: (identifier) @test.operand (#match? @test.operand "^[ts]$")
       field: (field_identifier) @test.method) (#match? @test.method "^Run$"
     )
     arguments: (argument_list . (interpreted_string_literal) @test.name)
@@ -62,7 +62,7 @@ M.table_tests_list = [[
         (expression_statement
           (call_expression
             function: (selector_expression
-              operand: (identifier) @test.operand (#match? @test.operand "^[t]$")
+              operand: (identifier) @test.operand (#match? @test.operand "^[ts]$")
               field: (field_identifier) @test.method (#match? @test.method "^Run$")
             )
             arguments: (argument_list
@@ -169,7 +169,7 @@ M.table_tests_unkeyed = [[
         (expression_statement
           (call_expression
             function: (selector_expression
-              operand: (identifier) @test.operand (#match? @test.operand "^[t]$")
+              operand: (identifier) @test.operand (#match? @test.operand "^[ts]$")
               field: (field_identifier) @test.method (#match? @test.method "^Run$")
             )
             arguments: (argument_list
@@ -219,7 +219,7 @@ M.table_tests_loop_unkeyed = [[
       (expression_statement
         (call_expression
           function: (selector_expression
-            operand: (identifier) @test.operand (#match? @test.operand "^[t]$")
+            operand: (identifier) @test.operand (#match? @test.operand "^[ts]$")
             field: (field_identifier) @test.method (#match? @test.method "^Run$")
           )
           arguments: (argument_list
@@ -272,7 +272,7 @@ M.table_tests_map = [[
          (expression_statement
           (call_expression
             function: (selector_expression
-              operand: (identifier) @test.operand (#match? @test.operand "^[t]$")
+              operand: (identifier) @test.operand (#match? @test.operand "^[ts]$")
               field: (field_identifier) @test.method (#match? @test.method "^Run$")
             )
             arguments: (argument_list
@@ -304,6 +304,7 @@ function M.detect_tests(file_path)
       .. testify.query.namespace_query
       .. testify.query.test_method_query
       .. testify.query.subtest_query
+    -- .. testify.query.subtest_table_test_list_query
   end
 
   ---@type neotest.Tree
